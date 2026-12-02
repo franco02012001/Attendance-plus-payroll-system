@@ -2,11 +2,11 @@
   "name": "attendance-plus-payroll",
   "private": true,
   "workspaces": [
-    "apps/api",
-    "apps/web"
+    "apps/backend",
+    "apps/frontend"
   ],
   "scripts": {
-    "dev:api": "npm run start:dev --workspace api",
-    "dev:web": "npm run dev --workspace web"
+    "dev:backend": "npm run start:dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend"
   }
 }

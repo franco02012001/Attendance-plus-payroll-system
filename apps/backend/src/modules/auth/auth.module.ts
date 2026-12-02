@@ -6,6 +6,7 @@ import { RolesGuard } from '../../common/guards/roles.guard';
 import { EmployeesModule } from '../employees/employees.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { FirstAccount } from './first-account';
 import { User, UserSchema } from './schemas/user.schema';
 import { TokenService } from './token.service';
 import { UserRepository } from './user.repository';
@@ -17,6 +18,7 @@ import { UserRepository } from './user.repository';
     AuthService,
     TokenService,
     UserRepository,
+    FirstAccount,
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
   ],

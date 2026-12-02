@@ -1,3 +1,4 @@
+import { join } from 'path';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { validateEnv } from './config/validate-env';
@@ -12,7 +13,11 @@ import { PayrollModule } from './modules/payroll/payroll.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: join(__dirname, '..', '.env'),
+      validate: validateEnv,
+    }),
     DatabaseModule,
     AuthModule,
     OrganizationModule,

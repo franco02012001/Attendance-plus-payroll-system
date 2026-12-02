@@ -38,6 +38,10 @@ export class UserRepository {
     return this.toRecord(created);
   }
 
+  count(): Promise<number> {
+    return this.users.countDocuments().exec();
+  }
+
   async findByEmailWithPassword(email: string): Promise<(UserRecord & { passwordHash: string }) | null> {
     const row = await this.users.findOne({ email: email.toLowerCase() }).select('+passwordHash').lean<UserRow>().exec();
     if (!row) return null;
