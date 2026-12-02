@@ -1,0 +1,12 @@
+{
+  "name": "attendance-plus-payroll",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace api",
+    "dev:web": "npm run dev --workspace web"
+  }
+}

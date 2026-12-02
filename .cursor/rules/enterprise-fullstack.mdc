@@ -1,0 +1,52 @@
+---
+description: Enterprise full-stack standards for clean, readable, fast, and maintainable code
+alwaysApply: true
+---
+
+# Enterprise full-stack standards
+
+Write code a new teammate can change safely months later. Prefer the smallest change that stays correct, fast to load, and easy to follow.
+
+This project is Next.js on Vercel, NestJS on Render, and MongoDB. The UI calls the API and never queries the database.
+
+## Clean and readable
+
+- One responsibility per function, module, and component. Split a unit that does two jobs or needs a comment to explain its steps.
+- Names state intent: `calculateOvertimePay`, not `calc` or `data2`. Reuse the project's existing vocabulary.
+- Straight-line flow. Return early on invalid input. Avoid deep nesting and flags that hide state.
+- Comments explain why, constraints, and tradeoffs. Do not restate what the code already says.
+- Delete unused code, commented-out blocks, and speculative helpers. A few clear lines beat a premature abstraction.
+
+```ts
+// ❌ BAD
+function proc(u, d) { /* mixed validation, query, and pay math */ }
+
+// ✅ GOOD
+function calculateNetPay(employee: Employee, period: PayPeriod): Money {
+  assertPayable(employee, period);
+  const gross = sumEarnings(employee, period);
+  return gross.minus(sumDeductions(employee, period));
+}
+```
+
+## Fast load
+
+- Ship only what the current screen needs. Defer the rest (code-split, paginate, lazy-load).
+- Do not block the request path on work that can be cached, batched, or moved off the hot path.
+- Fix N+1 queries and unbounded lists before adding features. Index the access path you actually query.
+- Measure the slow path, then change that path. Do not "optimize" code you have not shown is slow.
+
+## Maintenance
+
+- Validate at the boundary (HTTP, forms, jobs). Trust internal types after that check.
+- Keep UI, application logic, and data access separate. The UI does not query the database.
+- Public contracts (API, events, schema) stay explicit. Do not change a caller-facing shape silently.
+- On failure, log the cause with context and return a user-safe message. Never swallow the error.
+- Read secrets and environment-specific values from configuration. Never commit credentials or tokens.
+- Test behavior that is expensive to get wrong: pay math, auth, attendance rules, and migrations.
+
+## Change discipline
+
+- Match the surrounding style. Extend an existing pattern before adding a new one.
+- Keep each change to one concern. Leave unrelated refactors out of the diff.
+- When a change affects load time, data shape, or a shared contract, call that out and verify the flow that uses it.

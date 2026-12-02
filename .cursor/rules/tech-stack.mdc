@@ -1,0 +1,41 @@
+---
+description: NestJS, Next.js, MongoDB, Vercel, and Render stack conventions
+alwaysApply: true
+---
+
+# Stack
+
+Next.js (App Router) on Vercel, NestJS on Render, MongoDB for data. The Next.js app calls the NestJS API. It never connects to MongoDB.
+
+## Next.js (Vercel)
+
+- Server Components by default. Add `"use client"` only for interaction, browser APIs, or local state.
+- Load data on the server. Do not chain client waterfalls for data the server can fetch.
+- `NEXT_PUBLIC_*` is visible in the browser. API secrets and the MongoDB URL never use that prefix.
+- Use `next/image` and route-level code splitting. Do not import a heavy client library from a shared layout.
+
+## NestJS (Render)
+
+- One feature module: controller handles HTTP, service holds rules, repository talks to MongoDB. No pay or attendance math in controllers.
+- Validate every request with a DTO. Respond with that contract, never a raw MongoDB document.
+- Listen on `process.env.PORT`. Keep the process stateless: no local disk and no in-memory sessions. MongoDB stores durable data.
+- Allow CORS only for the Vercel origin. Expose a cheap unauthenticated health route for Render.
+
+## MongoDB
+
+- Index the fields you filter and sort on. Return only the fields the caller needs.
+- Paginate every list. No unbounded `find`.
+- Keep relations explicit. Do not chain deep populates on the request path.
+
+```ts
+// ❌ BAD — full collection, raw documents, no bound
+return this.employeeModel.find().exec();
+
+// ✅ GOOD — bounded query, API shape only
+return this.employees.findActive({ limit, cursor });
+```
+
+## Environments
+
+- Local, Vercel, and Render each have their own variables. Do not commit `.env` files or connection strings.
+- Point the frontend at the Render API through configuration, not a hardcoded host.
